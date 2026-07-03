@@ -25,7 +25,7 @@ function Navbar() {
     <>
       <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
         <div className="container">
-          <a href="#" className="logo">Portfolio</a>
+          <a href="#" className="logo">KM<span className="logo-dot">.</span></a>
           <ul className="nav-links">
             {navLinks.map((link) => (
               <li key={link.name}>
@@ -33,6 +33,7 @@ function Navbar() {
               </li>
             ))}
           </ul>
+          <a href="#contact" className="btn btn-primary nav-cta">Hire Me</a>
           <div className="menu-toggle" onClick={() => setMobileMenuOpen(true)}>
             <Menu size={24} />
           </div>
@@ -40,16 +41,17 @@ function Navbar() {
       </nav>
 
       {/* Mobile Menu Overlay */}
-      <div 
-        className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`} 
-        onClick={() => setMobileMenuOpen(false)} 
+      <div
+        className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`}
+        onClick={() => setMobileMenuOpen(false)}
       />
-      
+
       {/* Mobile Menu */}
       <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
         <button className="close-menu" onClick={() => setMobileMenuOpen(false)}>
           <X size={24} />
         </button>
+        <div className="mobile-logo">KM<span className="logo-dot">.</span></div>
         <ul className="nav-links">
           {navLinks.map((link) => (
             <li key={link.name}>
@@ -57,6 +59,9 @@ function Navbar() {
             </li>
           ))}
         </ul>
+        <a href="#contact" className="btn btn-primary" style={{ marginTop: '20px', width: '100%', textAlign: 'center' }} onClick={() => setMobileMenuOpen(false)}>
+          Hire Me
+        </a>
       </div>
     </>
   )
