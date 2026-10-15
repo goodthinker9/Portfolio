@@ -1,0 +1,20 @@
+.skills-page { background: var(--bg); }
+.skills-container { max-width: 900px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+.section-header { text-align: center; margin-bottom: 3.5rem; }
+.section-header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 0.75rem; }
+.section-header p { color: var(--text-muted); font-size: 1.05rem; }
+.accent { color: var(--accent); }
+.skills-groups { display: flex; flex-direction: column; gap: 2rem; }
+.skill-group { background: var(--card-bg); border: 1px solid var(--border); border-radius: 16px; padding: 2rem; box-shadow: var(--shadow); }
+.group-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1.25rem; }
+.group-icon { flex-shrink: 0; }
+.group-header h2 { font-size: 1.25rem; font-weight: 700; }
+.skill-badges { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+.skill-badge {
+  background: var(--bg-secondary); color: var(--text);
+  border: 1px solid var(--border); border-radius: 30px;
+  padding: 0.35rem 1rem; font-size: 0.9rem; font-weight: 500;
+  cursor: default; transition: all 0.2s ease; display: inline-block;
+}
+.skill-badge:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+@media (max-width: 520px) { .section-header h1 { font-size: 2.2rem; } }

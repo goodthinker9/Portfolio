@@ -1,0 +1,9 @@
+.projects-page { background: var(--bg); }
+.projects-container { max-width: 1000px; margin: 0 auto; padding: 3rem 2rem 5rem; }
+.section-header { text-align: center; margin-bottom: 3rem; }
+.section-header h1 { font-size: 3rem; font-weight: 800; margin-bottom: 0.75rem; }
+.section-header p { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 0.4rem; }
+.projects-note { font-size: 0.85rem; color: var(--text-muted); background: var(--bg-secondary); display: inline-block; padding: 0.3rem 1rem; border-radius: 20px; margin-top: 0.5rem; border: 1px solid var(--border); }
+.accent { color: var(--accent); }
+.projects-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 1.5rem; }
+@media (max-width: 520px) { .projects-grid { grid-template-columns: 1fr; } .section-header h1 { font-size: 2.2rem; } }

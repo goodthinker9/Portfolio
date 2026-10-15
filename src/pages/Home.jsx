@@ -1,0 +1,109 @@
+import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
+import { Github, Linkedin, Mail, ArrowRight } from 'lucide-react'
+import PageTransition from '../components/PageTransition'
+import '../styles/Home.css'
+
+export default function Home() {
+  return (
+    <PageTransition>
+      <main className="home-page page-wrapper">
+        <section className="hero">
+          <div className="hero-portrait-container">
+            <motion.div
+              className="orange-rect"
+              initial={{x: -60, opacity: 0}}
+              animate={{x: 0, opacity: 1}}
+              transition={{duration: 0.7, ease: 'easeOut'}}
+            />
+            <motion.div
+              className="portrait-wrapper"
+              initial={{x: -40, opacity: 0}}
+              animate={{x: 0, opacity: 1}}
+              transition={{duration: 0.7, delay: 0.15, ease: 'easeOut'}}
+            >
+              <div className="portrait-placeholder" aria-label="Portrait of Leyet Yale (placeholder)">
+                <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg" className="portrait-svg">
+                  <circle cx="100" cy="80" r="52" fill="#555"/>
+                  <ellipse cx="100" cy="240" rx="80" ry="70" fill="#444"/>
+                </svg>
+                <p className="portrait-label">[ Photo coming soon ]</p>
+              </div>
+            </motion.div>
+          </div>
+
+          <div className="hero-content">
+            <motion.p
+              className="hero-greeting"
+              initial={{opacity: 0, y: 20}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.5, delay: 0.3}}
+            >
+              Hi, I'm
+            </motion.p>
+
+            <motion.h1
+              className="hero-name"
+              initial={{opacity: 0, y: 25}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.5, delay: 0.45}}
+            >
+              <span className="accent">Leyet Yale.</span>
+            </motion.h1>
+
+            <motion.h2
+              className="hero-title"
+              initial={{opacity: 0, y: 25}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.5, delay: 0.55}}
+            >
+              Full-Stack Developer.
+            </motion.h2>
+
+            <motion.p
+              className="hero-description"
+              initial={{opacity: 0, y: 20}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.5, delay: 0.65}}
+            >
+              I'm a passionate developer who enjoys building modern, responsive web applications
+              with clean code, intuitive interfaces, and reliable backend systems. I love turning
+              ideas into practical digital experiences.
+            </motion.p>
+
+            <motion.div
+              className="hero-buttons"
+              initial={{opacity: 0, y: 20}}
+              animate={{opacity: 1, y: 0}}
+              transition={{duration: 0.5, delay: 0.75}}
+            >
+              <Link to="/projects" className="btn btn-primary">
+                View Projects <ArrowRight size={16} />
+              </Link>
+              <Link to="/contact" className="btn btn-secondary">
+                Get In Touch
+              </Link>
+            </motion.div>
+
+            <motion.div
+              className="hero-socials"
+              initial={{opacity: 0}}
+              animate={{opacity: 1}}
+              transition={{duration: 0.5, delay: 0.9}}
+            >
+              <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-link">
+                <Github size={20} />
+              </a>
+              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-link">
+                <Linkedin size={20} />
+              </a>
+              <a href="mailto:leyet@example.com" aria-label="Email" className="social-link">
+                <Mail size={20} />
+              </a>
+            </motion.div>
+          </div>
+        </section>
+      </main>
+    </PageTransition>
+  )
+}

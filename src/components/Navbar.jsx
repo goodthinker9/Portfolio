@@ -1,70 +1,39 @@
-import { useState, useEffect } from 'react'
-import { X, Menu } from 'lucide-react'
+import { NavLink, useLocation } from 'react-router-dom'
+import { Home, User, Briefcase, GraduationCap, Mail } from 'lucide-react'
+import ThemeToggle from './ThemeToggle'
+import '../styles/Navbar.css'
 
-function Navbar() {
-  const [scrolled, setScrolled] = useState(false)
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+const navItems = [
+  { to: '/', icon: Home, label: 'Home' },
+  { to: '/about', icon: User, label: 'About' },
+  { to: '/projects', icon: Briefcase, label: 'Projects' },
+  { to: '/skills', icon: GraduationCap, label: 'Skills' },
+  { to: '/contact', icon: Mail, label: 'Contact' },
+]
 
-  useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 50)
-    }
-    window.addEventListener('scroll', handleScroll)
-    return () => window.removeEventListener('scroll', handleScroll)
-  }, [])
-
-  const navLinks = [
-    { name: 'About', href: '#about' },
-    { name: 'Skills', href: '#skills' },
-    { name: 'Projects', href: '#projects' },
-    { name: 'Experience', href: '#experience' },
-    { name: 'Contact', href: '#contact' },
-  ]
+export default function Navbar({ theme, toggleTheme }) {
+  const location = useLocation()
 
   return (
-    <>
-      <nav className={`navbar ${scrolled ? 'scrolled' : ''}`}>
-        <div className="container">
-          <a href="#" className="logo">KM<span className="logo-dot">.</span></a>
-          <ul className="nav-links">
-            {navLinks.map((link) => (
-              <li key={link.name}>
-                <a href={link.href}>{link.name}</a>
-              </li>
-            ))}
-          </ul>
-          <a href="#contact" className="btn btn-primary nav-cta">Hire Me</a>
-          <div className="menu-toggle" onClick={() => setMobileMenuOpen(true)}>
-            <Menu size={24} />
-          </div>
-        </div>
-      </nav>
-
-      {/* Mobile Menu Overlay */}
-      <div
-        className={`mobile-menu-overlay ${mobileMenuOpen ? 'open' : ''}`}
-        onClick={() => setMobileMenuOpen(false)}
-      />
-
-      {/* Mobile Menu */}
-      <div className={`mobile-menu ${mobileMenuOpen ? 'open' : ''}`}>
-        <button className="close-menu" onClick={() => setMobileMenuOpen(false)}>
-          <X size={24} />
-        </button>
-        <div className="mobile-logo">KM<span className="logo-dot">.</span></div>
-        <ul className="nav-links">
-          {navLinks.map((link) => (
-            <li key={link.name}>
-              <a href={link.href} onClick={() => setMobileMenuOpen(false)}>{link.name}</a>
-            </li>
-          ))}
-        </ul>
-        <a href="#contact" className="btn btn-primary" style={{ marginTop: '20px', width: '100%', textAlign: 'center' }} onClick={() => setMobileMenuOpen(false)}>
-          Hire Me
-        </a>
+    <nav className="navbar">
+      <div className="navbar-name">Leyet Yale</div>
+      <div className="navbar-icons">
+        {navItems.map(({ to, icon: Icon, label }) => {
+          const isActive = location.pathname === to
+          return (
+            <NavLink
+              key={to}
+              to={to}
+              className={`nav-icon-btn ${isActive ? 'active' : ''}`}
+              aria-label={label}
+              title={label}
+            >
+              <Icon size={20} />
+            </NavLink>
+          )
+        })}
       </div>
-    </>
+      <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+    </nav>
   )
 }
-
-export default Navbar
