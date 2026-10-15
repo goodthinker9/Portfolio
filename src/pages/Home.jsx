@@ -22,7 +22,7 @@ export default function Home() {
               animate={{x: 0, opacity: 1}}
               transition={{duration: 0.7, delay: 0.15, ease: 'easeOut'}}
             >
-              <div className="portrait-placeholder" aria-label="Portrait of Leyet Yale (placeholder)">
+              <div className="portrait-placeholder" aria-label="Portrait of Khalid Mohammed (placeholder)">
                 <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg" className="portrait-svg">
                   <circle cx="100" cy="80" r="52" fill="#555"/>
                   <ellipse cx="100" cy="240" rx="80" ry="70" fill="#444"/>
@@ -48,7 +48,7 @@ export default function Home() {
               animate={{opacity: 1, y: 0}}
               transition={{duration: 0.5, delay: 0.45}}
             >
-              <span className="accent">Leyet Yale.</span>
+              <span className="accent">Khalid Mohammed.</span>
             </motion.h1>
 
             <motion.h2
@@ -97,7 +97,7 @@ export default function Home() {
               <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-link">
                 <Linkedin size={20} />
               </a>
-              <a href="mailto:leyet@example.com" aria-label="Email" className="social-link">
+              <a href="mailto:kalid.m.dev@gmail.com" aria-label="Email" className="social-link">
                 <Mail size={20} />
               </a>
             </motion.div>

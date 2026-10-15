@@ -16,7 +16,7 @@ export default function Navbar({ theme, toggleTheme }) {
 
   return (
     <nav className="navbar">
-      <div className="navbar-name">Leyet Yale</div>
+      <div className="navbar-name">Khalid Mohammed</div>
       <div className="navbar-icons">
         {navItems.map(({ to, icon: Icon, label }) => {
           const isActive = location.pathname === to
