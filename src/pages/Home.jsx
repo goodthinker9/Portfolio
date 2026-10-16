@@ -2,6 +2,7 @@ import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { Github, Linkedin, Mail, ArrowRight } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
+import profileImg from '../assets/profile.png'
 import '../styles/Home.css'
 
 export default function Home() {
@@ -9,26 +10,36 @@ export default function Home() {
     <PageTransition>
       <main className="home-page page-wrapper">
         <section className="hero">
+
+          {/* ── LEFT: Portrait ── */}
           <div className="hero-portrait-container">
+            {/* orange geometric shape behind */}
             <motion.div
               className="orange-rect"
-              initial={{x: -60, opacity: 0}}
-              animate={{x: 0, opacity: 1}}
-              transition={{duration: 0.7, ease: 'easeOut'}}
+              initial={{ x: -60, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
             />
+
+            {/* photo wrapper with float */}
             <motion.div
               className="portrait-wrapper"
-              initial={{x: -40, opacity: 0}}
-              animate={{x: 0, opacity: 1}}
-              transition={{duration: 0.7, delay: 0.15, ease: 'easeOut'}}
+              initial={{ x: -40, opacity: 0 }}
+              animate={{ x: 0, opacity: 1 }}
+              transition={{ duration: 0.7, delay: 0.15, ease: 'easeOut' }}
             >
-              <div className="portrait-placeholder" aria-label="Portrait of Khalid Mohammed (placeholder)">
-                <svg viewBox="0 0 200 280" fill="none" xmlns="http://www.w3.org/2000/svg" className="portrait-svg">
-                  <circle cx="100" cy="80" r="52" fill="#555"/>
-                  <ellipse cx="100" cy="240" rx="80" ry="70" fill="#444"/>
-                </svg>
-                <p className="portrait-label">[ Photo coming soon ]</p>
-              </div>
+              <motion.div
+                className="portrait-float"
+                animate={{ y: [0, -10, 0] }}
+                transition={{ duration: 4, repeat: Infinity, ease: 'easeInOut' }}
+              >
+                <img
+                  src={profileImg}
+                  alt="Khalid Mohammed — Full-Stack Developer"
+                  className="portrait-photo"
+                  draggable={false}
+                />
+              </motion.div>
             </motion.div>
           </div>
 
@@ -91,10 +102,10 @@ export default function Home() {
               animate={{opacity: 1}}
               transition={{duration: 0.5, delay: 0.9}}
             >
-              <a href="https://github.com" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-link">
+              <a href="https://github.com/goodthinker9" target="_blank" rel="noopener noreferrer" aria-label="GitHub" className="social-link">
                 <Github size={20} />
               </a>
-              <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-link">
+              <a href="https://www.linkedin.com/in/kalidmohammeddev" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="social-link">
                 <Linkedin size={20} />
               </a>
               <a href="mailto:kalid.m.dev@gmail.com" aria-label="Email" className="social-link">

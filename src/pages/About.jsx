@@ -6,12 +6,12 @@ import '../styles/About.css'
 
 /* ─── data ─── */
 const timeline = [
-  { year: '2021', title: 'First Lines of Code',    icon: '🌱', desc: 'Discovered programming through HTML & CSS — built first static web pages and fell in love with creating things on the web.' },
-  { year: '2022', title: 'JavaScript & Logic',     icon: '⚡', desc: 'Dove deep into JavaScript, DOM manipulation, event handling, and the fundamentals of programming logic and algorithms.' },
-  { year: '2023', title: 'Backend & Databases',    icon: '🗄️', desc: 'Explored Node.js, Express.js, and MySQL — built first full-stack applications with proper RESTful APIs and relational data.' },
-  { year: '2024', title: 'React & Modern Tooling', icon: '⚛️', desc: 'Adopted React, Vite, React Router, and component-driven architecture. Learned state management and modern front-end patterns.' },
-  { year: '2025', title: 'Full-Stack Projects',    icon: '🚀', desc: 'Built complete management systems — hackathon platform, exam platform, Amazon & Apple clones, and garage management.' },
-  { year: 'Now',  title: 'Growing Every Day',      icon: '🎯', desc: 'Deepening expertise, improving code quality, exploring new technologies, and building towards a professional career.' },
+  { year: '2021', title: 'First Lines of Code',  desc: 'Discovered programming through HTML & CSS — built first static web pages and fell in love with creating things on the web.' },
+  { year: '2022', title: 'JavaScript & Logic',   desc: 'Dove deep into JavaScript, DOM manipulation, event handling, and the fundamentals of programming logic and algorithms.' },
+  { year: '2023', title: 'Backend & Databases',  desc: 'Explored Node.js, Express.js, and MySQL — built first full-stack applications with proper RESTful APIs and relational data.' },
+  { year: '2024', title: 'React & Modern Tooling', desc: 'Adopted React, Vite, React Router, and component-driven architecture. Learned state management and modern front-end patterns.' },
+  { year: '2025', title: 'Full-Stack Projects',   desc: 'Built complete management systems — hackathon platform, exam platform, Amazon & Apple clones, and garage management.' },
+  { year: 'Now',  title: 'Growing Every Day',    desc: 'Deepening expertise, improving code quality, exploring new technologies, and building towards a professional career.' },
 ]
 
 const enjoyItems = [
