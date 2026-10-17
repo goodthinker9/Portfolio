@@ -1,20 +1,17 @@
 # Portfolio Backend — Khalid Mohammed
 
 Node.js + Express backend that:
-- Stores contact messages in **MySQL** (MySQL Workbench)
-- Sends **real email notifications** via Gmail when someone fills the contact form
+- Stores contact messages in **Supabase**
+- Sends email notifications via Gmail when someone fills the contact form
 
 ## Setup
 
 ### 1. Configure environment
-Copy `.env.example` to `.env` and fill in your values:
+Copy `.env.example` to `.env` and fill in your values. Get the Project URL and anon/public key from **Supabase → Project Settings → API**:
 
 ```
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=root
-DB_PASSWORD=your_mysql_password
-DB_NAME=portfolio_db
+SUPABASE_URL=https://<project-ref>.supabase.co
+SUPABASE_ANON_KEY=your-anon-or-publishable-key
 
 EMAIL_USER=your_gmail@gmail.com
 EMAIL_PASS=your_gmail_app_password   ← NOT your real password, see below
@@ -45,5 +42,4 @@ The server starts on **http://localhost:5000**
 | GET    | /api/messages    | List all received messages (admin) |
 
 ## Database
-The server auto-creates the `portfolio_db` database and `messages` table on first run.
-You can view data in **MySQL Workbench** by connecting to localhost with your credentials.
+Create a `messages` table in Supabase with the columns used by the API: `id`, `name`, `email`, `subject`, `message`, and `created_at`. The server checks that the table is reachable at startup; it does not create it automatically.

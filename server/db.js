@@ -1,11 +1,22 @@
 const { createClient } = require('@supabase/supabase-js')
-require('dotenv').config()
+const path = require('path')
+require('dotenv').config({ path: path.join(__dirname, '.env') })
 
-const supabaseUrl = process.env.SUPABASE_URL
+const supabaseUrl = process.env.SUPABASE_URL?.trim()
 const supabaseKey = process.env.SUPABASE_ANON_KEY
 
 if (!supabaseUrl || !supabaseKey) {
   console.error('❌ Missing SUPABASE_URL or SUPABASE_ANON_KEY in .env')
+  process.exit(1)
+}
+
+try {
+  const url = new URL(supabaseUrl)
+  if (!['http:', 'https:'].includes(url.protocol) || !url.hostname) {
+    throw new Error('Invalid URL')
+  }
+} catch {
+  console.error('❌ Invalid SUPABASE_URL. Use the Project URL from Supabase Settings → API (for example, https://<project-ref>.supabase.co).')
   process.exit(1)
 }
 
