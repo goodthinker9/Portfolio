@@ -33,6 +33,9 @@ npm run dev        # development (auto-reload with nodemon)
 
 The server starts on **http://localhost:5000**
 
+### 4. Production deployment
+The frontend and backend must both be deployed; `localhost` only refers to the visitor's own computer. Deploy the `server` as a public Node.js service, then set `VITE_API_URL` in the Vercel project to that service's base URL (for example, `https://your-api.example.com`). Set `FRONTEND_URL` on the backend to `https://portfolio-ashen-two-94.vercel.app`; additional allowed origins can be comma-separated. Redeploy the frontend after changing its environment variables.
+
 ## API Endpoints
 
 | Method | Endpoint         | Description                        |

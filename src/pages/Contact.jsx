@@ -5,6 +5,9 @@ import { Mail, Github, Linkedin, Send, AlertCircle, CheckCircle2, ArrowRight,
 import PageTransition from '../components/PageTransition'
 import '../styles/Contact.css'
 
+const apiBaseUrl = import.meta.env.VITE_API_URL?.trim().replace(/\/+$/, '')
+  || (import.meta.env.DEV ? 'http://localhost:5000' : '')
+
 /* ─── floating background particles ─── */
 const particles = Array.from({ length: 20 }, (_, i) => ({
   id: i,
@@ -124,11 +127,16 @@ export default function Contact() {
     const errs = validate()
     if (Object.keys(errs).length) { setErrors(errs); return }
 
+    if (!apiBaseUrl) {
+      setServerError('The contact form is not configured yet. Please email me directly at kalid.m.dev@gmail.com')
+      return
+    }
+
     setLoading(true)
     setServerError('')
 
     try {
-      const res = await fetch('http://localhost:5000/api/contact', {
+      const res = await fetch(`${apiBaseUrl}/api/contact`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(form),
