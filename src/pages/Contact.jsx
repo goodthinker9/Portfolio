@@ -99,6 +99,8 @@ export default function Contact() {
   const [errors, setErrors]   = useState({})
   const [submitted, setSubmitted] = useState(false)
   const [focused, setFocused] = useState(null)
+  const [loading, setLoading] = useState(false)
+  const [serverError, setServerError] = useState('')
 
   const validate = () => {
     const e = {}
@@ -117,11 +119,32 @@ export default function Contact() {
     if (errors[name]) setErrors(er => ({ ...er, [name]: '' }))
   }
 
-  const handleSubmit = e => {
+  const handleSubmit = async e => {
     e.preventDefault()
     const errs = validate()
     if (Object.keys(errs).length) { setErrors(errs); return }
-    setSubmitted(true)
+
+    setLoading(true)
+    setServerError('')
+
+    try {
+      const res = await fetch('http://localhost:5000/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(form),
+      })
+      const data = await res.json()
+
+      if (!res.ok) {
+        setServerError(data.error || 'Something went wrong. Please try again.')
+        return
+      }
+      setSubmitted(true)
+    } catch (err) {
+      setServerError('Could not reach the server. Please email me directly at kalid.m.dev@gmail.com')
+    } finally {
+      setLoading(false)
+    }
   }
 
   const reset = () => {
@@ -308,8 +331,8 @@ export default function Contact() {
 
                 {/* demo notice */}
                 <div className="ct-demo-notice">
-                  <AlertCircle size={14} />
-                  <span>Frontend demo — no emails are sent yet. Backend integration coming soon.</span>
+                  <CheckCircle2 size={14} />
+                  <span>Messages are saved to <strong>Supabase</strong> and sent to my email. Your message will reach me.</span>
                 </div>
               </motion.div>
 
@@ -346,16 +369,15 @@ export default function Contact() {
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.4 }}
                       >
-                        Message Sent!
+                        Message Sent! 🎉
                       </motion.h3>
                       <motion.p
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ delay: 0.5 }}
                       >
-                        Thanks, <strong>{form.name}</strong>! I'll get back to you at <strong>{form.email}</strong> as soon as possible.
-                        <br /><br />
-                        <em style={{ fontSize: '0.82rem', opacity: 0.7 }}>Note: This is a frontend demo — no actual email was sent yet.</em>
+                        Thanks, <strong>{form.name}</strong>! Your message has been saved and I'll
+                        get back to you at <strong>{form.email}</strong> as soon as possible.
                       </motion.p>
                       <motion.button
                         className="ct-btn ct-btn-primary"
@@ -425,14 +447,39 @@ export default function Contact() {
                         maxLength={500}
                         showCount
                       />
+                      {/* server-side error */}
+                      <AnimatePresence>
+                        {serverError && (
+                          <motion.div
+                            className="ct-server-error"
+                            initial={{ opacity: 0, y: -8 }}
+                            animate={{ opacity: 1, y: 0 }}
+                            exit={{ opacity: 0 }}
+                            transition={{ duration: 0.25 }}
+                          >
+                            <AlertCircle size={15} />
+                            <span>{serverError}</span>
+                          </motion.div>
+                        )}
+                      </AnimatePresence>
+
                       <motion.button
                         type="submit"
-                        className="ct-btn ct-btn-primary ct-submit-btn"
-                        whileHover={{ scale: 1.03 }}
-                        whileTap={{ scale: 0.97 }}
+                        className={`ct-btn ct-btn-primary ct-submit-btn ${loading ? 'ct-btn--loading' : ''}`}
+                        disabled={loading}
+                        whileHover={!loading ? { scale: 1.03 } : {}}
+                        whileTap={!loading ? { scale: 0.97 } : {}}
                       >
-                        <Send size={16} /> Send Message
-                        <span className="ct-btn-arrow"><ArrowRight size={15} /></span>
+                        {loading ? (
+                          <>
+                            <span className="ct-spinner" /> Sending...
+                          </>
+                        ) : (
+                          <>
+                            <Send size={16} /> Send Message
+                            <span className="ct-btn-arrow"><ArrowRight size={15} /></span>
+                          </>
+                        )}
                       </motion.button>
                     </motion.form>
                   )}

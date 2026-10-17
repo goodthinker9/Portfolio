@@ -2,65 +2,93 @@ const express = require('express')
 const cors = require('cors')
 require('dotenv').config()
 
-const { pool, initDB } = require('./db')
+const { supabase, initDB } = require('./db')
 const { sendContactEmail } = require('./mailer')
 
 const app = express()
 const PORT = process.env.PORT || 5000
 
 app.use(cors({
-  origin: ['http://localhost:5173', 'http://localhost:3000', 'http://127.0.0.1:5173'],
+  origin: [
+    'http://localhost:5173',
+    'http://localhost:3000',
+    'http://127.0.0.1:5173',
+    process.env.FRONTEND_URL,        // production frontend URL
+  ].filter(Boolean),
   methods: ['GET', 'POST'],
 }))
 app.use(express.json())
 
-// Health check
+// ─── Health check ───────────────────────────────────────────
 app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', message: 'Portfolio API is running' })
 })
 
-// POST /api/contact — save to DB + send email
+// ─── POST /api/contact ───────────────────────────────────────
+// Saves message to Supabase + sends email notification
 app.post('/api/contact', async (req, res) => {
   const { name, email, subject, message } = req.body
 
-  // Basic validation
-  if (!name || !email || !message) {
+  // Validation
+  if (!name?.trim() || !email?.trim() || !message?.trim()) {
     return res.status(400).json({ error: 'Name, email, and message are required.' })
   }
-
-  const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  if (!emailRegex.test(email)) {
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return res.status(400).json({ error: 'Please provide a valid email address.' })
   }
+  if (message.trim().length < 10) {
+    return res.status(400).json({ error: 'Message must be at least 10 characters.' })
+  }
 
   try {
-    // Save to MySQL
-    await pool.query(
-      'INSERT INTO messages (name, email, subject, message) VALUES (?, ?, ?, ?)',
-      [name, email, subject || '', message]
-    )
+    // Save to Supabase
+    const { error: dbError } = await supabase
+      .from('messages')
+      .insert([{
+        name:    name.trim(),
+        email:   email.trim().toLowerCase(),
+        subject: subject?.trim() || null,
+        message: message.trim(),
+      }])
 
-    // Send email notification
-    await sendContactEmail({ name, email, subject, message })
+    if (dbError) {
+      console.error('Supabase insert error:', dbError.message)
+      return res.status(500).json({ error: 'Failed to save message. Please try again.' })
+    }
 
-    res.json({ success: true, message: 'Message received! Khalid will get back to you soon.' })
+    // Send email notification (optional — won't crash if unconfigured)
+    try {
+      await sendContactEmail({ name, email, subject, message })
+    } catch (mailErr) {
+      console.warn('Email send failed (message still saved):', mailErr.message)
+    }
+
+    res.json({
+      success: true,
+      message: "Message received! Khalid will get back to you soon.",
+    })
+
   } catch (err) {
     console.error('Contact form error:', err.message)
-    res.status(500).json({ error: 'Failed to send message. Please try again later.' })
+    res.status(500).json({ error: 'Something went wrong. Please try again later.' })
   }
 })
 
-// GET /api/messages — retrieve all messages (admin use)
+// ─── GET /api/messages ───────────────────────────────────────
+// Retrieve all messages (admin/personal use)
 app.get('/api/messages', async (req, res) => {
-  try {
-    const [rows] = await pool.query('SELECT * FROM messages ORDER BY created_at DESC')
-    res.json(rows)
-  } catch (err) {
-    res.status(500).json({ error: 'Failed to fetch messages.' })
+  const { data, error } = await supabase
+    .from('messages')
+    .select('*')
+    .order('created_at', { ascending: false })
+
+  if (error) {
+    return res.status(500).json({ error: 'Failed to fetch messages.' })
   }
+  res.json(data)
 })
 
-// Start server
+// ─── Start ────────────────────────────────────────────────────
 initDB().then(() => {
   app.listen(PORT, () => {
     console.log(`🚀 Server running on http://localhost:${PORT}`)

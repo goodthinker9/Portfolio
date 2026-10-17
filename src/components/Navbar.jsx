@@ -28,7 +28,7 @@ export default function Navbar({ theme, toggleTheme }) {
               aria-label={label}
               title={label}
             >
-              <Icon size={20} />
+              <Icon size={22} strokeWidth={2.2} />
             </NavLink>
           )
         })}

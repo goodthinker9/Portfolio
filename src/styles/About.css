@@ -50,7 +50,7 @@
 }
 
 .about-hero-label {
-  font-size: 0.82rem;
+  font-size: 0.9rem;
   font-weight: 700;
   text-transform: uppercase;
   letter-spacing: 0.15em;
@@ -59,16 +59,16 @@
 }
 
 .about-hero-text h1 {
-  font-size: 3.4rem;
+  font-size: 4.2rem;
   font-weight: 900;
   line-height: 1.1;
   margin-bottom: 1rem;
 }
 
 .about-hero-sub {
-  font-size: 1.05rem;
+  font-size: 1.15rem;
   color: var(--text-muted);
-  line-height: 1.7;
+  line-height: 1.75;
   max-width: 480px;
 }
 
@@ -82,15 +82,15 @@
 }
 
 .cube-prefix {
-  font-size: 1rem;
+  font-size: 1.25rem;
   color: var(--text-muted);
-  font-weight: 500;
+  font-weight: 600;
 }
 
 .cube-scene {
   perspective: 600px;
-  width: 220px;
-  height: 72px;
+  width: 270px;
+  height: 86px;
 }
 
 .cube {
@@ -107,7 +107,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 1.55rem;
+  font-size: 1.9rem;
   font-weight: 900;
   color: var(--accent);
   background: var(--card-bg);
@@ -138,16 +138,16 @@
 }
 
 .about-intro-text h3 {
-  font-size: 1.6rem;
+  font-size: 2rem;
   font-weight: 800;
   margin-bottom: 1rem;
 }
 
 .about-intro-text p {
   color: var(--text-muted);
-  line-height: 1.8;
+  line-height: 1.85;
   margin-bottom: 1rem;
-  font-size: 0.98rem;
+  font-size: 1.05rem;
 }
 
 .intro-tags {
@@ -226,7 +226,7 @@
 }
 
 .about-section-title h2 {
-  font-size: 1.8rem;
+  font-size: 2.2rem;
   font-weight: 800;
   white-space: nowrap;
   color: var(--text);
@@ -279,15 +279,15 @@
 }
 
 .philosophy-card h4 {
-  font-size: 1.05rem;
+  font-size: 1.2rem;
   font-weight: 700;
   margin-bottom: 0.65rem;
 }
 
 .philosophy-card p {
   color: var(--text-muted);
-  font-size: 0.88rem;
-  line-height: 1.7;
+  font-size: 0.98rem;
+  line-height: 1.75;
 }
 
 /* animated bottom bar */
@@ -402,16 +402,16 @@
 }
 
 .tl-title {
-  font-size: 1rem;
+  font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 0.4rem;
   color: var(--text);
 }
 
 .tl-desc {
-  font-size: 0.87rem;
+  font-size: 0.95rem;
   color: var(--text-muted);
-  line-height: 1.65;
+  line-height: 1.7;
 }
 
 /* ══════════════════════════════════════════
@@ -467,7 +467,7 @@
 }
 
 .enjoy-3d-card h3 {
-  font-size: 1.02rem;
+  font-size: 1.15rem;
   font-weight: 700;
   margin-bottom: 0.5rem;
   color: var(--text);
@@ -475,8 +475,8 @@
 
 .enjoy-3d-card p {
   color: var(--text-muted);
-  font-size: 0.88rem;
-  line-height: 1.65;
+  font-size: 0.97rem;
+  line-height: 1.7;
 }
 
 /* subtle shine overlay on hover */
@@ -507,7 +507,7 @@
 
 @media (max-width: 700px) {
   .about-hero       { flex-direction: column; gap: 2rem; padding: 1.5rem 0 2.5rem; }
-  .about-hero-text h1 { font-size: 2.4rem; }
+  .about-hero-text h1 { font-size: 3rem; }
 
   /* collapse timeline to single column */
   .timeline-track { left: 16px; }
@@ -515,11 +515,11 @@
   .tl-dot         { left: 7px !important; right: auto !important; }
 
   .enjoy-grid     { grid-template-columns: 1fr; }
-  .cube-scene     { width: 180px; }
+  .cube-scene     { width: 220px; }
 }
 
 @media (max-width: 480px) {
-  .about-hero-text h1 { font-size: 2rem; }
+  .about-hero-text h1 { font-size: 2.4rem; }
   .philosophy-cards   { grid-template-columns: 1fr; }
 }
 
