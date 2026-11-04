@@ -54,8 +54,8 @@ const projects = [
     description:
       'A full-featured e-commerce clone of Amazon including product listings, search and filter, individual product pages, a shopping cart with quantity management, and a checkout flow. Demonstrates state management and complex UI composition.',
     tags: ['React', 'Node.js', 'Express', 'MySQL', 'Cart', 'Auth'],
-    githubUrl: 'https://github.com/goodthinker9/amazon-clone',
-    demoUrl: null,
+    githubUrl: 'https://github.com/goodthinker9/Amazonclone',
+    demoUrl: 'https://amazonclone-umber.vercel.app/',
     gradient: 'linear-gradient(135deg, #FF9900 0%, #c47200 100%)',
     image: 'https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=600&q=80&fit=crop',
     category: 'Full-Stack',
