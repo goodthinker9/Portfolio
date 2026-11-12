@@ -71,6 +71,17 @@ const projects = [
     image: 'https://images.unsplash.com/photo-1625047509248-ec889cbff17f?w=600&q=80&fit=crop',
     category: 'Full-Stack',
   },
+  {
+    title: 'Expense & Budget Management System',
+    description:
+      'A real-world personal finance platform for tracking income, expenses, and budgets. Features category-based expense logging, monthly budget goals with progress tracking, visual spending breakdowns via charts, and an overview dashboard with balance summaries. Supports multi-category budgeting and historical spending analysis.',
+    tags: ['React', 'Node.js', 'Express', 'MySQL', 'REST API', 'Charts'],
+    githubUrl: 'https://github.com/goodthinker9/expense-budget-management-system',
+    demoUrl: 'https://expense-budget-management-system.vercel.app/',
+    gradient: 'linear-gradient(135deg, #11998e 0%, #38ef7d 100%)',
+    image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=600&q=80&fit=crop',
+    category: 'Full-Stack',
+  },
 ]
 
 const FILTERS = ['All', 'Full-Stack', 'Frontend']
