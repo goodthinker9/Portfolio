@@ -83,6 +83,18 @@ export const projects = [
     demoUrl: 'https://expense-budget-management-system.vercel.app/',
     image: 'https://images.unsplash.com/photo-1554224155-6726b3ff858f?w=900&q=80&fit=crop',
   },
+  {
+    slug: 'fixmytown',
+    title: 'FixMyTown',
+    category: 'Full-Stack',
+    tint: '#5fc9b0',
+    description:
+      'A civic issue reporting platform where residents report broken water points, power outages, potholes and garbage buildup with a photo and a map pin. Reports appear on a public map and list that anyone can filter by category, status or distance, and neighbours can upvote the issues they also care about. Every report keeps a status timeline, and admins get a review queue, one-click status updates and a dashboard with charts and an AI weekly summary.',
+    tags: ['React', 'Node.js', 'PostgreSQL', 'Supabase', 'Vercel', 'Render'],
+    githubUrl: 'https://github.com/goodthinker9/fixmytown',
+    demoUrl: 'https://fixmytown-sigma.vercel.app',
+    image: 'https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=900&q=80&fit=crop',
+  },
 ]
 
 export const folderPositions = [
@@ -93,6 +105,7 @@ export const folderPositions = [
   { x: 88, y: 48 },
   { x: 74, y: 70 },
   { x: 87, y: 78 },
+  { x: 24, y: 20 },
 ]
 
 export const liveDemoCount = projects.filter((p) => p.demoUrl).length
