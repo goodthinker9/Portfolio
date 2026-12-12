@@ -32,7 +32,7 @@ export const projects = [
       'A pixel-faithful recreation of the Netflix UI featuring a responsive homepage, browsable content rows, hero banner with featured titles, hover previews, and a working authentication flow. Built to practice component architecture and real-world UI patterns.',
     tags: ['React', 'CSS', 'JavaScript', 'Responsive Design'],
     githubUrl: 'https://github.com/goodthinker9/Netflix',
-    demoUrl: null,
+    demoUrl: 'https://netflix-smoky-gamma.vercel.app/',
     image: 'https://images.unsplash.com/photo-1522869635100-9f4c5e86aa37?w=900&q=80&fit=crop',
   },
   {
