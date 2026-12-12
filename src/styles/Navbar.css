@@ -65,3 +65,41 @@
   .navbar-name { font-size: 1rem; }
   .nav-icon-btn { width: 38px; height: 38px; }
 }
+
+/* ── right-side group (CV button + theme toggle) ── */
+.navbar-right {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+/* ── Download CV button ── */
+.cv-download-btn {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 50px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #fff;
+  background: var(--accent);
+  border: 1.5px solid var(--accent);
+  text-decoration: none;
+  transition: all 0.22s ease;
+  box-shadow: 0 3px 10px rgba(255, 101, 56, 0.35);
+  white-space: nowrap;
+}
+
+.cv-download-btn:hover {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: 0 4px 16px rgba(255, 101, 56, 0.25);
+  transform: translateY(-1px);
+}
+
+@media (max-width: 600px) {
+  .cv-download-btn span { display: none; }
+  .cv-download-btn { padding: 0.42rem 0.55rem; }
+}

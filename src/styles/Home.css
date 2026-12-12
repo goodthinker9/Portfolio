@@ -144,6 +144,23 @@
   transform: translateY(-2px);
 }
 
+.btn-cv {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  background: transparent;
+  color: var(--accent);
+  border-color: var(--accent);
+  text-decoration: none;
+}
+
+.btn-cv:hover {
+  background: var(--accent);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(255,101,56,0.35);
+}
+
 .hero-socials {
   display: flex;
   gap: 1rem;

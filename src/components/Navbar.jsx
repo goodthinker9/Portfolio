@@ -1,5 +1,5 @@
 import { NavLink, useLocation } from 'react-router-dom'
-import { Home, User, Briefcase, GraduationCap, Mail } from 'lucide-react'
+import { Home, User, Briefcase, GraduationCap, Mail, Download } from 'lucide-react'
 import ThemeToggle from './ThemeToggle'
 import '../styles/Navbar.css'
 
@@ -33,7 +33,18 @@ export default function Navbar({ theme, toggleTheme }) {
           )
         })}
       </div>
-      <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+      <div className="navbar-right">
+        <a
+          href="/Kalid_Mohammed_CV.pdf"
+          download="Kalid_Mohammed_CV.pdf"
+          className="cv-download-btn"
+          aria-label="Download CV"
+        >
+          <Download size={15} strokeWidth={2.4} />
+          <span>CV</span>
+        </a>
+        <ThemeToggle theme={theme} toggleTheme={toggleTheme} />
+      </div>
     </nav>
   )
 }

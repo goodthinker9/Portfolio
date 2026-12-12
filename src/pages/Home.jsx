@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
-import { Github, Linkedin, Mail, ArrowRight } from 'lucide-react'
+import { Github, Linkedin, Mail, ArrowRight, Download } from 'lucide-react'
 import PageTransition from '../components/PageTransition'
 import profileImg from '../assets/profile.png'
 import '../styles/Home.css'
@@ -94,6 +94,13 @@ export default function Home() {
               <Link to="/contact" className="btn btn-secondary">
                 Get In Touch
               </Link>
+              <a
+                href="/Kalid_Mohammed_CV.pdf"
+                download="Kalid_Mohammed_CV.pdf"
+                className="btn btn-cv"
+              >
+                <Download size={16} /> Download CV
+              </a>
             </motion.div>
 
             <motion.div
